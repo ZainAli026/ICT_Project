@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizHub — First-Year Practice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">✦ QuizHub</a>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="index.html#subjects">Subjects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="badge">First-Year College Edition</span>
+    <h1>Sharpen Your Core Concepts</h1>
+    <p>Practice one question at a time in Programming Fundamentals, AICT, and Functional English.</p>
+    <a href="#subjects" class="btn btn-glow">Explore Subjects ↓</a>
+  </section>
+
+  <section id="subjects" class="section">
+    <h2>Choose a Subject</h2>
+    <p class="subtitle">Click a card to launch its interactive quiz.</p>
+
+    <div class="cards">
+      <button class="subject-card card-pf" onclick="startQuiz('pf')">
+        <span class="tag">01 • Logic</span>
+        <h3>Programming Fundamentals</h3>
+        <p>Variables, loops, conditions, and basic problem-solving.</p>
+      </button>
+
+      <button class="subject-card card-aict" onclick="startQuiz('aict')">
+        <span class="tag">02 • Systems</span>
+        <h3>AICT</h3>
+        <p>Hardware, memory, networks, and everyday computing.</p>
+      </button>
+
+      <button class="subject-card card-fe" onclick="startQuiz('fe')">
+        <span class="tag">03 • Language</span>
+        <h3>Functional English</h3>
+        <p>Grammar, parts of speech, and clear sentence structure.</p>
+      </button>
+    </div>
+
+    <!-- One-Question-at-a-Time Quiz Box -->
+    <div id="quiz-box" class="quiz-box hidden">
+      <div class="quiz-header">
+        <div>
+          <span id="q-counter" class="q-counter">Question 1 of 4</span>
+          <h3 id="quiz-title">Subject Quiz</h3>
+        </div>
+        <button class="close-btn" onclick="closeQuiz()">✕ Close</button>
+      </div>
+
+      <!-- Progress Line: Attempted vs Remaining -->
+      <div class="progress-wrapper">
+        <div class="progress-labels">
+          <span id="attempted-label">Attempted: 0</span>
+          <span id="remaining-label">Remaining: 4</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Single Question Area -->
+      <div id="single-question-area" class="question-card"></div>
+
+      <!-- Navigation Controls -->
+      <div class="quiz-actions">
+        <button id="prev-btn" class="btn btn-secondary" onclick="prevQuestion()">← Previous</button>
+        <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()">Next →</button>
+        <button id="submit-btn" class="btn btn-success hidden" onclick="submitQuiz()">Finish &amp; Score</button>
+      </div>
+
+      <div id="result-box" class="result-box hidden"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>QuizHub • Built for First-Year Students</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
